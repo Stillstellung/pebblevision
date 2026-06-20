@@ -23,31 +23,47 @@ A native macOS GUI for the [pebbles (`pb`)](https://github.com/Martian-Engineeri
 
 ## Building
 
-### Swift Package Manager
-
-```bash
-cd PebbleVision
-swift build
-```
-
-For a release build:
-
-```bash
-cd PebbleVision
-swift build -c release
-```
+PebbleVision is a macOS GUI app, so a runnable build is an `.app` bundle. Only
+the Xcode build (below) produces one — use it to install and run the app.
 
 ### Xcode
 
-Open `PebbleVision/PebbleVision.xcodeproj` in Xcode 16+ and build the PebbleVision scheme.
+Open `PebbleVision/PebbleVision.xcodeproj` in Xcode 16+ and build/run the
+PebbleVision scheme.
+
+Or build a release `.app` from the command line (this is what CI does):
+
+```bash
+cd PebbleVision
+xcodebuild build \
+  -scheme PebbleVision \
+  -configuration Release \
+  -derivedDataPath build
+```
+
+The bundle is written to `build/Build/Products/Release/PebbleVision.app`.
+
+### Swift Package Manager
+
+A `Package.swift` is provided for quickly compiling and type-checking the
+sources without Xcode:
+
+```bash
+cd PebbleVision
+swift build              # debug
+swift build -c release   # release
+```
+
+Note: `swift build` produces a bare executable, **not** a runnable `.app`
+bundle. Use the Xcode build above if you want something you can launch or
+install.
 
 ### Install
 
-After a release build, copy the binary into an app bundle:
+After the Xcode release build above, copy the bundle into `/Applications`:
 
 ```bash
-cp PebbleVision/.build/arm64-apple-macosx/release/PebbleVision \
-   /Applications/PebbleVision.app/Contents/MacOS/PebbleVision
+cp -R PebbleVision/build/Build/Products/Release/PebbleVision.app /Applications/
 ```
 
 ## Architecture
